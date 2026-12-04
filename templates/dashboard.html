@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><div class="mut">Account {{ a.acc_no }}{% if a.frozen %} · FROZEN{% endif %}</div>
+<div class="big">{{ a.balance|money }}</div><br>
+<a class="btn" href="/deposit">Deposit</a> <a class="btn" href="/withdraw">Withdraw</a> <a class="btn" href="/transfer">Transfer</a> <a class="btn ghost" href="/statement.csv">Download statement</a>
+{% if pend %}<p class="mut">{{ pend }} deposit request(s) waiting for admin approval.</p>{% endif %}</div>
+{% if pts|length > 1 %}<div class="card"><h3>Balance trend</h3>
+{% set hi = pts|max %}{% set lo = pts|min %}{% set rng = (hi - lo) or 1 %}
+<svg viewBox="0 0 300 80" width="100%" height="120" role="img" aria-label="Balance trend">
+<polyline fill="none" stroke="currentColor" stroke-width="2" style="color:var(--pri)"
+ points="{% for p in pts %}{{ (loop.index0 * 300 / (pts|length - 1))|round(1) }},{{ (75 - (p - lo) * 70 / rng)|round(1) }} {% endfor %}"/></svg>
+<div class="mut">Last {{ pts|length }} transactions · high {{ hi|money }} · low {{ lo|money }}</div></div>{% endif %}
+<div class="card"><h3>Recent transactions</h3><div class="wrap"><table>
+<tr><th>Date</th><th>Type</th><th>Amount</th><th>Balance</th></tr>
+{% for t in txs %}<tr><td>{{ t.created }}</td><td>{{ t.kind }}{% if t.note %} <span class="mut">({{ t.note }})</span>{% endif %}</td>
+<td class="{{ 'in' if t.kind in ('deposit','transfer in') else 'out' }}">{{ t.amount|money }}</td><td>{{ t.balance_after|money }}</td></tr>
+{% else %}<tr><td colspan="4" class="mut">No transactions yet.</td></tr>{% endfor %}</table></div></div>{% endblock %}

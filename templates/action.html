@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="card" style="max-width:380px;margin:30px auto"><h2>{{ kind.title() }}</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+{% if kind == 'transfer' %}<label>Receiver account no.<input name="to" required placeholder="AC1234567890"></label>{% endif %}
+<label>Amount (₹)<input name="amount" inputmode="decimal" required></label>
+{% if kind == "deposit" %}<p class="mut">Deposits are sent to the admin for approval.</p>{% else %}{% if kind != "deposit" %}<p class="mut">Limit: Rs 50,000 per transaction, Rs 1,00,000 per day.</p>{% endif %}{% endif %}<button>Confirm</button> <a class="btn ghost" href="/dashboard">Cancel</a></form></div>{% endblock %}

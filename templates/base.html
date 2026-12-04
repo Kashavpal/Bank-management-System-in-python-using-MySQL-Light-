@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SecureBank</title>
+<style>
+:root{--bg:#f6f8fb;--card:#ffffff;--ink:#334155;--mut:#6b7a90;--pri:#6b9bd8;--bd:#d5dde8;--btn:#d6e6fa;--btnink:#1f3b63}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--bd)}
+nav b{color:var(--btnink)}main{max-width:900px;margin:20px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.big{font-size:1.8rem;font-weight:700}.mut{color:var(--mut);font-size:.85rem}
+input{width:100%;padding:10px;margin:6px 0 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink)}
+button,.btn{background:var(--btn);color:var(--btnink);border:1px solid #b9d1f0;border-radius:8px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block;font-size:.95rem}
+.ghost{background:#fff;color:var(--btnink);border:1px solid #b9d1f0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd)}
+.wrap{overflow-x:auto}.flash{background:#fff8e1;color:#7a5b00;padding:10px;border-radius:8px;margin-bottom:12px}
+.bar{height:10px;background:#a9c8ee;border-radius:5px}.in{color:#2f7d57}.out{color:#b5483f}
+form.inline{display:inline}
+@media print{body{background:#fff;color:#000}nav button,.btn,button,form{display:none!important}.card{border:1px solid #999;box-shadow:none;break-inside:avoid}.in,.out{color:#000}.bar{background:#bbb}th{border-bottom:2px solid #666}}
+</style></head><body>
+<nav><b>🏦 SecureBank</b><span>{% if user_name %}{{ user_name }} · <form class="inline" method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="ghost">Logout</button></form>{% endif %}</span></nav>
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main></body></html>
